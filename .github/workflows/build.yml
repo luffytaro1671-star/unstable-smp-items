@@ -1,0 +1,25 @@
+name: Build mod jar
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -q unstable-smp-items.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - name: Build
+        working-directory: unstable-smp-items
+        run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unstable-smp-items-jar
+          path: unstable-smp-items/build/libs/*.jar
